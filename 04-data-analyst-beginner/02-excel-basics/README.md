@@ -7,9 +7,9 @@
 
 ## In simple words
 
-**Excel is a table where computer does calculation for us.**
+**Excel is a table where the computer does the calculation for us.**
 
-Change one number, answer changes automatically.
+Change one number, and the answer changes automatically.
 That is why data analysts use Excel first.
 
 ---
@@ -34,118 +34,118 @@ Total day = 24 hours.
 
 ## 8 formulas every beginner should know
 
-Formula always starts with `=`
+A formula always starts with `=`
 
-### 1. SUM — Total kitna hai?
-Cell `B8` me type karo:
+### 1. SUM — What is the total?
+Type in cell `B8`:
 
 `=SUM(B2:B7)`
 
 Answer: **24**
 
-### 2. AVERAGE — Average kitna hai?
-Cell `B9` me type karo:
+### 2. AVERAGE — What is the average?
+Type in cell `B9`:
 
 `=AVERAGE(B2:B7)`
 
 Answer: **4**
 
-### 3. MAX — Sabse zyada kya hai?
-Cell `B10` me type karo:
+### 3. MAX — What is the highest?
+Type in cell `B10`:
 
 `=MAX(B2:B7)`
 
-Answer: **7** — Sleep sabse zyada hai.
+Answer: **7** — Sleep is the highest.
 
-### 4. MIN — Sabse kam kya hai?
-Cell `B11` me type karo:
+### 4. MIN — What is the lowest?
+Type in cell `B11`:
 
 `=MIN(B2:B7)`
 
-Answer: **1** — Alone time sabse kam hai.
+Answer: **1** — Alone time is the lowest.
 
-### 5. COUNT — Kitni cheezein hain?
-Cell `B12` me type karo:
+### 5. COUNT — How many values are there?
+Type in cell `B12`:
 
 `=COUNT(B2:B7)`
 
-Answer: **6** — Total 6 things hain table me.
+Answer: **6** — There are 6 things in the table.
 
-### 6. Percentage — Phone kitne percent hai?
-Phone 5 hours hai, total 24 hours.
+### 6. Percentage — How much percent is phone time?
+Phone is 5 hours. Total is 24 hours.
 
-Cell `B13` me type karo:
+Type in cell `B13`:
 
 `=B3/B8*100`
 
 Answer: **20.83**
 
-Meaning: Din ka lagbhag **21% time phone** par gaya.
-Ye ek strong insight hai.
+Meaning: Almost **21% of the day** went to the phone.
+This is a strong insight.
 
-### 7. IF — Condition check karo
-Study phone se zyada hai kya?
+### 7. IF — Check a condition
+Is study more than phone?
 
-Cell `B14` me type karo:
+Type in cell `B14`:
 
-`=IF(B4>B3,"Study zyada hai","Phone zyada hai")`
+`=IF(B4>B3,"Study is more","Phone is more")`
 
-Answer: **Phone zyada hai**
+Answer: **Phone is more**
 
-Meaning: Excel khud decision de raha hai.
+Meaning: Excel is giving the decision by itself.
 
-### 8. Difference — Phone aur Study me kitna farak hai?
-Cell `B15` me type karo:
+### 8. Difference — How much more is phone than study?
+Type in cell `B15`:
 
 `=B3-B4`
 
 Answer: **1**
 
-Meaning: Phone, study se **1 hour zyada** hai.
+Meaning: Phone is **1 hour more** than study.
 
 ---
 
-## Formula list — ek jagah
+## Formula list — in one place
 
-| No. | Formula | Kaam |
+| No. | Formula | What it does |
 |---|---|---|
 | 1 | `=SUM(B2:B7)` | Total |
 | 2 | `=AVERAGE(B2:B7)` | Average |
-| 3 | `=MAX(B2:B7)` | Sabse zyada |
-| 4 | `=MIN(B2:B7)` | Sabse kam |
-| 5 | `=COUNT(B2:B7)` | Kitni values hain |
+| 3 | `=MAX(B2:B7)` | Highest value |
+| 4 | `=MIN(B2:B7)` | Lowest value |
+| 5 | `=COUNT(B2:B7)` | How many values |
 | 6 | `=B3/B8*100` | Percentage |
-| 7 | `=IF(B4>B3,"Study zyada hai","Phone zyada hai")` | Condition |
+| 7 | `=IF(B4>B3,"Study is more","Phone is more")` | Condition check |
 | 8 | `=B3-B4` | Difference |
 
-Ye 8 formula yaad kar liye, to Excel ka dar khatam ho jayega.
+Learn these 8 formulas, and the fear of Excel will go away.
 
 ---
 
 ## Make your first chart
 
-1. Select table `A1:B7`
-2. **Insert** menu par click karo
-3. **Bar Chart** select karo
+1. Select the table `A1:B7`
+2. Click the **Insert** menu
+3. Select **Bar Chart**
 
-Ab chart me dikhega:
-Sleep bar sabse lamba, Alone bar sabse chhota.
+Now you can see the data.
+Sleep bar is the longest. Alone bar is the shortest.
 
-**Numbers ko aise dikhao, ki story turant samajh aaye.**
-Yahi data analyst ka kaam hai.
+**Show numbers in a way that the story is understood immediately.**
+That is the work of a data analyst.
 
 ---
 
 ## Try it yourself
 
-Apne kal ke din ki table banao, phir ye 4 formula lagao:
+Make a table for your yesterday, then use these 4 formulas:
 
-1. `=SUM(...)` — total 24 aaya kya?
-2. `=MAX(...)` — sabse zyada time kahan gaya?
-3. `=MIN(...)` — sabse kam time kahan gaya?
+1. `=SUM(...)` — Is the total 24?
+2. `=MAX(...)` — Where did most time go?
+3. `=MIN(...)` — Where did least time go?
 4. Phone percentage — `=Phone/Total*100`
 
-Phir ek insight likho:
+Then write one insight:
 
 > My insight: ___________________________
 
@@ -153,17 +153,17 @@ Phir ek insight likho:
 
 ## What I learned
 
-- Excel smart table hai, difficult software nahi.
-- Formula `=` se start hota hai.
-- `B2:B7` matlab B2 se B7 tak sab cells.
-- Percentage aur IF se insight strong banta hai.
-  Sirf number nahi, meaning samajh aata hai.
+- Excel is a smart table, not difficult software.
+- A formula starts with `=`.
+- `B2:B7` means all cells from B2 to B7.
+- Percentage and IF make the insight strong.
+  Not only the number, the meaning becomes clear.
 
 ## What was difficult
 
-Pehle laga formula yaad karna padega.
-Phir samjha, formula naam hi uska kaam hai:
-SUM matlab jodo, MAX matlab sabse bada, MIN matlab sabse chhota.
+At first I thought I have to memorize formulas.
+Then I understood, the formula name is its work:
+SUM means add, MAX means highest, MIN means lowest.
 
 ---
 
