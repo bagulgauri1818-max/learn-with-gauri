@@ -1,3 +1,16 @@
+<div align="center">
+
+## ▶️ Try This Lesson Live
+
+### [Click Here to Open Interactive Excel Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/02-excel-basics/)
+
+Change the hours. See chart and formulas change live.
+No need to open code.
+
+</div>
+
+---
+
 # 02 — Excel Basics
 
 > Data Analyst Beginner Series by Gauri
