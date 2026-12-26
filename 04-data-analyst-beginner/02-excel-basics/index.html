@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 — Excel Basics | Learn With Gauri</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f7e8d5;color:#2b1a2e;padding:24px}
+.wrap{max-width:1040px;margin:auto}
+.back{font-weight:800;color:#c95a35;text-decoration:none}
+h1{font-family:Georgia,serif;font-size:42px;font-weight:400;margin:16px 0 8px}
+h1 em{color:#c95a35}
+.sub{color:#665252;line-height:1.7;margin-bottom:24px;max-width:720px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:#fffaf2;border:1px solid #f0dfca;border-radius:22px;padding:24px;box-shadow:0 16px 36px rgba(90,50,30,.10)}
+.card h2{font-family:Georgia,serif;font-size:25px;font-weight:400;margin-bottom:16px}
+table{width:100%;border-collapse:collapse}
+th{background:#2b1a2e;color:#fff;padding:12px;text-align:left}
+td{padding:11px 12px;border-bottom:1px solid #f0dfca}
+input{width:76px;padding:9px;border:1px solid #e5cfae;border-radius:10px;font-size:15px;text-align:center}
+.bar-row{display:grid;grid-template-columns:86px 1fr 42px;gap:10px;align-items:center;margin:13px 0;font-size:14px}
+.track{height:22px;background:#f3e3cb;border-radius:20px;overflow:hidden}
+.bar{height:100%;background:linear-gradient(90deg,#e86a4a,#ffd98a);border-radius:20px;transition:.35s}
+.formulas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.formula{background:#2b1a2e;color:#fff;border-radius:16px;padding:16px}
+.formula code{color:#ffd98a;font-size:14px;display:block;margin-bottom:7px;word-break:break-word}
+.formula b{font-size:24px}
+.formula p{color:#e8dccf;font-size:13px;line-height:1.55;margin-top:4px}
+.insight{margin-top:18px;background:linear-gradient(135deg,#2b1a2e,#7a3428);color:#fff;border-radius:22px;padding:26px}
+.insight h2{font-family:Georgia,serif;font-weight:400;font-size:28px;margin-bottom:9px}
+.insight p{color:#f6e7d7;line-height:1.75}
+.insight strong{color:#ffd98a}
+.try{margin-top:18px;background:#fff3df;border:1px solid #f0dcba;border-radius:18px;padding:19px;line-height:1.75;color:#665252}
+@media(max-width:820px){.grid,.formulas{grid-template-columns:1fr}h1{font-size:34px}body{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← Data Analyst Folder</a>
+<h1>02 — Excel Basics<br><em>Try it, don't just read it.</em></h1>
+<p class="sub">Change the hours in the table. Watch the chart and all 8 formulas change automatically. This is exactly how Excel works.</p>
+
+<div class="grid">
+<div class="card">
+<h2>📋 One Ordinary Day</h2>
+<table>
+<tr><th>Thing</th><th>Hours</th></tr>
+<tr><td>Sleep</td><td><input id="sleep" type="number" value="7" min="0" max="24"></td></tr>
+<tr><td>Phone</td><td><input id="phone" type="number" value="5" min="0" max="24"></td></tr>
+<tr><td>Study</td><td><input id="study" type="number" value="4" min="0" max="24"></td></tr>
+<tr><td>Family</td><td><input id="family" type="number" value="2" min="0" max="24"></td></tr>
+<tr><td>Alone</td><td><input id="alone" type="number" value="1" min="0" max="24"></td></tr>
+<tr><td>Other</td><td><input id="other" type="number" value="5" min="0" max="24"></td></tr>
+</table>
+<div class="try"><b>Try this:</b> Make phone 8 and study 2. See what insight changes below.</div>
+</div>
+
+<div class="card">
+<h2>📊 Your Day in a Chart</h2>
+<div id="chart"></div>
+</div>
+</div>
+
+<div class="formulas" id="formulas"></div>
+
+<div class="insight">
+<h2>💡 Insight</h2>
+<p id="insightText"></p>
+</div>
+
+<div class="try">
+<b>What I learned:</b> Excel is a smart table. A formula starts with <b>=</b>.
+SUM means add, MAX means highest, MIN means lowest.
+Percentage and IF make the insight strong.<br><br>
+<b>Next lesson:</b> 03 — Charts and Insights
+</div>
+</div>
+
+<script>
+const ids=['sleep','phone','study','family','alone','other'];
+const names=['Sleep','Phone','Study','Family','Alone','Other'];
+
+function values(){
+ return ids.map(id=>Math.max(0,Number(document.getElementById(id).value)||0));
+}
+function update(){
+ const v=values();
+ const total=v.reduce((a,b)=>a+b,0);
+ const avg=total/v.length;
+ const max=Math.max(...v), min=Math.min(...v);
+ const maxName=names[v.indexOf(max)], minName=names[v.indexOf(min)];
+ const phonePercent=total? (v[1]/total*100):0;
+ const diff=v[1]-v[2];
+
+ document.getElementById('chart').innerHTML=names.map((name,i)=>`
+  <div class="bar-row">
+   <span>${name}</span>
+   <div class="track"><div class="bar" style="width:${max? v[i]/max*100:0}%"></div></div>
+   <b>${v[i]}h</b>
+  </div>`).join('');
+
+ const cards=[
+  ['=SUM(B2:B7)',total+' hours','Total of the day. It should be 24.'],
+  ['=AVERAGE(B2:B7)',avg.toFixed(2),'Average hours for each thing.'],
+  ['=MAX(B2:B7)',max+' hours',maxName+' is the highest.'],
+  ['=MIN(B2:B7)',min+' hours',minName+' is the lowest.'],
+  ['=COUNT(B2:B7)',v.length,'How many things are in the table.'],
+  ['=B3/B8*100',phonePercent.toFixed(1)+'%','Percent of day spent on phone.'],
+  ['=IF(B4>B3,"Study is more","Phone is more")',v[2]>v[1]?'Study is more':'Phone is more','Excel checks the condition.'],
+  ['=B3-B4',diff+' hours','Phone minus study difference.']
+ ];
+ document.getElementById('formulas').innerHTML=cards.map(c=>`
+  <div class="formula"><code>${c[0]}</code><b>${c[1]}</b><p>${c[2]}</p></div>
+ `).join('');
+
+ let warning=total!==24?` Total is <strong>${total} hours</strong>, not 24. Check your day.`:' Total is perfect: <strong>24 hours</strong>.';
+ document.getElementById('insightText').innerHTML=
+  `Most time went to <strong>${maxName} (${max} hours)</strong>. `+
+  `Least time went to <strong>${minName} (${min} hours)</strong>. `+
+  `Phone took <strong>${phonePercent.toFixed(1)}%</strong> of the day, `+
+  `which is <strong>${Math.abs(diff)} hour${Math.abs(diff)===1?'':'s'} ${diff>=0?'more':'less'}</strong> than study.`+warning;
+}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',update));
+update();
+</script>
+</body>
+</html>
