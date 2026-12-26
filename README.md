@@ -1,79 +1,56 @@
 <div align="center">
 
-# Learn With Gauri
+# 📊 Data Analyst — Beginner Series
 
-### I am a beginner, learning in public.
+### Learn Data With Gauri
 
-If you are also starting from zero, you are in the right place.
-No big words. No showing off. Just small projects, step by step.
+I am starting Data Analyst from zero, in public.
+Simple lessons, practical examples, no big words.
 
-**Create. Explore. Repeat.**
-
-</div>
-
----
-
-## New Here? Start Here
-
-Don't try to learn everything in one day.
-Follow this path in order:
-
-| Step | What you will learn | My project |
-|---|---|---|
-| 1 | HTML — making a page | My first page |
-| 2 | CSS — making it beautiful | Portfolio page |
-| 3 | JavaScript — making it move | Ocean Boat Game |
-| 4 | Games — choices and feelings | Find Your Symbol |
-| 5 | 3D Worlds — walking inside | The Last Lighthouse |
-| 6 | Data Analyst — understanding numbers | India in Numbers |
-
----
-
-## How to use this repo
-
-Every folder has 3 things:
-
-1. **What I made** — the project, in simple words
-2. **What I learned** — concepts, explained like a beginner
-3. **What was difficult** — mistakes I made, so you don't repeat them
-
-Read in order. Try the code yourself. Change one thing. Break it. Fix it.
-That is how I am learning.
-
----
-
-## My Learning Path
-
-### 01 — HTML Basics
-Making pages, headings, buttons, links.
-
-### 02 — JavaScript Games
-Clicks, scores, choices, small games.
-
-### 03 — 3D Worlds
-Walking inside a world with Three.js.
-
-### 04 — Data Analyst Beginner
-What is data, Excel, charts, Python, and telling a story with numbers.
-
-> Starting now. Learning slowly, but daily.
-
----
-
-## About Me
-
-Hi, I'm Gauri. I don't like to stay in one box.
-I love to create — sometimes it's code, sometimes it's a game,
-sometimes it's data, sometimes it's something totally new.
-
-**If it's interesting, I'll try to build it. And I'll write it here, so you can learn with me.**
-
----
-
-<div align="center">
-
-*Beginner today. Better tomorrow.*
-
-**codewithgauri**
+**Start from Lesson 1. Go in order.**
 
 </div>
+
+---
+
+## Lessons
+
+### 01 — What Is Data?
+Daily life example. Sleep, phone, study.
+One table, one insight.
+
+👉 [Read Lesson 1](./01-what-is-data/)
+
+---
+
+### 02 — Excel Basics
+8 formulas every beginner should know.
+SUM, AVERAGE, MAX, MIN, COUNT, Percentage, IF, Difference.
+
+▶️ **[Try Interactive Page Live](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/02-excel-basics/)**
+
+👉 [Read Lesson 2 Notes](./02-excel-basics/)
+
+---
+
+### 03 — Charts and Insights
+Coming next.
+
+---
+
+### 04 — Python for Data
+Coming next.
+
+---
+
+## How to learn here
+
+1. Read the lesson in simple words
+2. Click **Try Live** and change numbers yourself
+3. Write one insight in your own words
+
+That is it. Small step, daily.
+
+---
+
+*Learn With Gauri — Beginner today, better tomorrow.*
