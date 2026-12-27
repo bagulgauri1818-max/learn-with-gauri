@@ -34,7 +34,12 @@ SUM, AVERAGE, MAX, MIN, COUNT, Percentage, IF, Difference.
 ---
 
 ### 03 — Charts and Insights
-Coming next.
+Bar, Donut, and Line chart — which chart to use when?
+Same numbers, different story.
+
+▶️ **[Try Interactive Page Live](https://bagulgauri1818-max.github.[STRIPPED 68 bytes])**
+
+👉 [Read Lesson 3 Notes](./03-charts-and-insights/)
 
 ---
 
