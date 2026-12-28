@@ -7,9 +7,9 @@ Simple lessons. Practical examples. No big words.
 
 **Start from Lesson 1. Go in order. Small step, daily.**
 
-[Beginner Friendly](https://img.shields.io/badge/Beginner-Friendly-2B1A2E?style=for-the-badge)
-[English Only](https://img.shields.io/badge/English-Only-C95A35?style=for-the-badge)
-[Learn In Public](https://img.shields.io/badge/Learn-In_Public-E8A56B?style=for-the-badge)
+![Beginner Friendly](https://img.shields.io/badge/Beginner-Friendly-2B1A2E?style=for-the-badge)
+![English Only](https://img.shields.io/badge/English-Only-C95A35?style=for-the-badge)
+![Learn In Public](https://img.shields.io/badge/Learn-In_Public-E8A56B?style=for-the-badge)
 
 ---
 
@@ -41,7 +41,7 @@ Simple lessons. Practical examples. No big words.
 > 8 formulas every beginner should know.
 > SUM, AVERAGE, MAX, MIN, COUNT, Percentage, IF, Difference.
 
-[[Try Lesson 2 Live](https://img.shields.io/badge/▶_Try_Lesson_2_Live-C95A35?style=for-the-badge)](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/02-excel-basics/)
+[![Try Lesson 2 Live](https://img.shields.io/badge/▶_Try_Lesson_2_Live-C95A35?style=for-the-badge)](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/02-excel-basics/)
 
 [📖 Read Lesson 2 Notes](./02-excel-basics/)
 
@@ -52,7 +52,7 @@ Simple lessons. Practical examples. No big words.
 > Bar, Donut, and Line chart — which chart to use when?
 > Same numbers, different story.
 
-[[Try Lesson 3 Live](https://img.shields.io/badge/▶_Try_Lesson_3_Live-C95A35?style=for-the-badge)](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/03-charts-and-insights/)
+[![Try Lesson 3 Live](https://img.shields.io/badge/▶_Try_Lesson_3_Live-C95A35?style=for-the-badge)](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/03-charts-and-insights/)
 
 [📖 Read Lesson 3 Notes](./03-charts-and-insights/)
 
@@ -63,7 +63,7 @@ Simple lessons. Practical examples. No big words.
 > Same logic as Excel, new language.
 > sum, max, min, len and print — with a Run button.
 
-[[Try Lesson 4 Live](https://img.shields.io/badge/▶_Try_Lesson_4_Live-C95A35?style=for-the-badge)](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/04-python-for-data/)
+[![Try Lesson 4 Live](https://img.shields.io/badge/▶_Try_Lesson_4_Live-C95A35?style=for-the-badge)](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/04-python-for-data/)
 
 [📖 Read Lesson 4 Notes](./04-python-for-data/)
 
