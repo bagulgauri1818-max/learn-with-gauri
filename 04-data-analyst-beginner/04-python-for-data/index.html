@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 4 — Python for Data | Learn With Gauri</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f7e8d5;color:#2b1a2e;padding:24px}
+.wrap{max-width:1060px;margin:auto}
+.back{font-weight:800;color:#c95a35;text-decoration:none}
+h1{font-family:Georgia,serif;font-size:42px;font-weight:400;margin:16px 0 8px}
+h1 em{color:#c95a35}
+.sub{color:#665252;line-height:1.7;margin-bottom:22px;max-width:760px}
+.grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px}
+.card{background:#fffaf2;border:1px solid #f0dfca;border-radius:22px;padding:24px;box-shadow:0 16px 36px rgba(90,50,30,.10)}
+.card h2{font-family:Georgia,serif;font-size:25px;font-weight:400;margin-bottom:16px}
+table{width:100%;border-collapse:collapse}
+th{background:#2b1a2e;color:#fff;padding:12px;text-align:left}
+td{padding:11px 12px;border-bottom:1px solid #f0dfca}
+input{width:76px;padding:9px;border:1px solid #e5cfae;border-radius:10px;text-align:center;font-size:15px}
+.code{background:#211522;color:#f6e7d7;border-radius:18px;padding:20px;font-family:Consolas,monospace;font-size:14.5px;line-height:1.85;overflow-x:auto;white-space:pre}
+.code .kw{color:#ffd98a}
+.code .str{color:#a8d8a8}
+.code .com{color:#a58aa8}
+button{width:100%;margin-top:16px;border:0;background:#c95a35;color:#fff;padding:16px;border-radius:16px;font-size:17px;font-weight:800;cursor:pointer}
+button:hover{background:#a94a2a}
+.output{margin-top:16px;background:#17101a;color:#b9f0c0;border-radius:18px;padding:20px;font-family:Consolas,monospace;font-size:15px;line-height:1.9;white-space:pre-wrap;min-height:150px}
+.output-title{color:#ffd98a}
+.insight{margin-top:18px;background:linear-gradient(135deg,#2b1a2e,#7a3428);color:#fff;border-radius:22px;padding:26px}
+.insight h2{font-family:Georgia,serif;font-weight:400;font-size:28px;margin-bottom:9px}
+.insight p{color:#f6e7d7;line-height:1.8}
+.insight strong{color:#ffd98a}
+.note{background:#fff3df;border:1px solid #f0dcba;border-radius:18px;padding:18px;line-height:1.7;color:#665252;margin-top:18px}
+.note b{color:#2b1a2e}
+@media(max-width:840px){.grid{grid-template-columns:1fr}h1{font-size:34px}body{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← Data Analyst Folder</a>
+<h1>04 — Python for Data<br><em>Same logic. New language.</em></h1>
+<p class="sub">In Excel you used SUM and MAX. In Python you write sum() and max(). Change the hours, click Run, and watch Python answer.</p>
+
+<div class="grid">
+<div class="card">
+<h2>📋 One Ordinary Day</h2>
+<table>
+<tr><th>Thing</th><th>Hours</th></tr>
+<tr><td>Sleep</td><td><input id="sleep" type="number" value="7" min="0" max="24"></td></tr>
+<tr><td>Phone</td><td><input id="phone" type="number" value="5" min="0" max="24"></td></tr>
+<tr><td>Study</td><td><input id="study" type="number" value="4" min="0" max="24"></td></tr>
+<tr><td>Family</td><td><input id="family" type="number" value="2" min="0" max="24"></td></tr>
+<tr><td>Alone</td><td><input id="alone" type="number" value="1" min="0" max="24"></td></tr>
+<tr><td>Other</td><td><input id="other" type="number" value="5" min="0" max="24"></td></tr>
+</table>
+<div class="note">
+<b>Remember:</b> Python counting starts from 0.<br>
+things[0] = Sleep<br>
+things[1] = Phone<br>
+things[2] = Study
+</div>
+</div>
+
+<div class="card">
+<h2>🐍 Python Code</h2>
+<div class="code" id="codeBox"></div>
+<button id="runBtn">▶ Run Python</button>
+<div class="output" id="outputBox"><span class="output-title">Output will appear here...</span>
+
+Click Run Python 👆</div>
+</div>
+</div>
+
+<div class="insight">
+<h2>💡 Insight</h2>
+<p id="insightText">Click Run Python to see the insight.</p>
+</div>
+
+<div class="note">
+<b>What I learned:</b> List = many values in one place. print() = show answer.
+sum / max / min / len = same work as Excel SUM / MAX / MIN / COUNT.
+</div>
+</div>
+
+<script>
+const ids=['sleep','phone','study','family','alone','other'];
+const names=['Sleep','Phone','Study','Family','Alone','Other'];
+
+function values(){
+  return ids.map(id=>Math.max(0,Number(document.getElementById(id).value)||0));
+}
+
+function showCode(){
+  const v=values();
+  document.getElementById('codeBox').innerHTML =
+`<span class="com"># My day in Python</span>
+things = [<span class="str">"Sleep"</span>, <span class="str">"Phone"</span>, <span class="str">"Study"</span>, <span class="str">"Family"</span>, <span class="str">"Alone"</span>, <span class="str">"Other"</span>]
+hours = [${v.join(', ')}]
+
+<span class="kw">print</span>(<span class="str">"Total:"</span>, <span class="kw">sum</span>(hours))
+<span class="kw">print</span>(<span class="str">"Highest:"</span>, <span class="kw">max</span>(hours))
+<span class="kw">print</span>(<span class="str">"Lowest:"</span>, <span class="kw">min</span>(hours))
+<span class="kw">print</span>(<span class="str">"How many:"</span>, <span class="kw">len</span>(hours))
+<span class="kw">print</span>(<span class="str">"Average:"</span>, <span class="kw">sum</span>(hours) / <span class="kw">len</span>(hours))
+<span class="kw">print</span>(<span class="str">"Phone %:"</span>, hours[1] / <span class="kw">sum</span>(hours) * 100)`;
+}
+
+function runPython(){
+  const v=values();
+  const total=v.reduce((a,b)=>a+b,0);
+  const max=Math.max(...v), min=Math.min(...v);
+  const avg=total/v.length;
+  const phonePct=total ? v[1]/total*100 : 0;
+
+  document.getElementById('outputBox').innerHTML =
+`<span class="output-title">▶ Output</span>
+Total: ${total}
+Highest: ${max}
+Lowest: ${min}
+How many: ${v.length}
+Average: ${avg.toFixed(1)}
+Phone %: ${phonePct.toFixed(2)}`;
+
+  const maxName=names[v.indexOf(max)];
+  document.getElementById('insightText').innerHTML =
+    `Python says most time went to <strong>${maxName} (${max} hours)</strong>. ` +
+    `Phone took <strong>${phonePct.toFixed(1)}%</strong> of the day. ` +
+    (v[1]>v[2]
+      ? `That matters because phone is <strong>${v[1]-v[2]} hour${v[1]-v[2]===1?'':'s'} more than study</strong> — same insight as Excel, now found with Python.`
+      : `Study is <strong>not less than phone</strong> today. Same logic as Excel, now with Python.`);
+}
+
+ids.forEach(id=>document.getElementById(id).addEventListener('input',showCode));
+document.getElementById('runBtn').addEventListener('click',runPython);
+showCode();
+</script>
+</body>
+</html>
