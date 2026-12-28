@@ -1,5 +1,3 @@
-<div align="center">
-
 # Learn With Gauri
 
 ### I am a beginner, learning in public.
@@ -9,17 +7,21 @@ No big words. No showing off. Just small projects, step by step.
 
 **Create. Explore. Repeat.**
 
-</div>
-
 ---
 
 ## 📊 Start Here — Data Analyst Folder
 
 **New here? Visit this first.**
 
-👉 **[Open My Data Analyst Folder](./04-data-analyst-beginner/)**
+**[Open My Data Analyst Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/)**
 
-▶️ **[Try Lesson 2 Interactive Page Live](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/02-excel-basics/)**
+4 lessons live:
+- 01 — What Is Data?
+- 02 — Excel Basics, with live page
+- 03 — Charts and Insights, with live page
+- 04 — Python for Data, with live Run page
+
+[View Data Analyst notes on GitHub](./04-data-analyst-beginner/)
 
 ---
 
@@ -58,10 +60,6 @@ sometimes it's data, sometimes it's something totally new.
 
 ---
 
-<div align="center">
-
 *Beginner today. Better tomorrow.*
 
 **codewithgauri**
-
-</div>
