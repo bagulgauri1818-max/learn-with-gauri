@@ -7,9 +7,7 @@ Simple lessons. Practical examples. No big words.
 
 **Start from Lesson 1. Go in order. Small step, daily.**
 
-![Beginner Friendly](https://img.shields.io/badge/Beginner-Friendly-2B1A2E?style=for-the-badge)
-![English Only](https://img.shields.io/badge/English-Only-C95A35?style=for-the-badge)
-![Learn In Public](https://img.shields.io/badge/Learn-In_Public-E8A56B?style=for-the-badge)
+**[▶ Open Live Lessons Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/)**
 
 ---
 
@@ -21,58 +19,34 @@ Simple lessons. Practical examples. No big words.
 | **02** | Excel Basics | 8 formulas: SUM, MAX, Percentage, IF | [▶ Open Live Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/02-excel-basics/) |
 | **03** | Charts and Insights | Bar, Donut, Line — which chart when? | [▶ Open Live Page](https://bagulgauri1818-max.github.[STRIPPED 68 bytes]) |
 | **04** | Python for Data | sum, max, min, print — click Run | [▶ Open Live Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/04-python-for-data/) |
-| **05** | First Mini Project | My Day in Data — coming next | Coming soon |
+| **05** | First Mini Project | My Day in Data | Coming next |
 
 ---
 
-## 📚 Lessons in Detail
+## 📚 Lessons
 
 ### 01 — What Is Data?
-
-> Daily life example. Sleep, phone, study.
-> One table, one insight.
+Daily life example. Sleep, phone, study. One table, one insight.
 
 [📖 Read Lesson 1](./01-what-is-data/)
 
----
-
 ### 02 — Excel Basics
+8 formulas every beginner should know.
 
-> 8 formulas every beginner should know.
-> SUM, AVERAGE, MAX, MIN, COUNT, Percentage, IF, Difference.
-
-[![Try Lesson 2 Live](https://img.shields.io/badge/▶_Try_Lesson_2_Live-C95A35?style=for-the-badge)](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/02-excel-basics/)
-
-[📖 Read Lesson 2 Notes](./02-excel-basics/)
-
----
+**[▶ Try Lesson 2 Live](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/02-excel-basics/)** • [📖 Read Notes](./02-excel-basics/)
 
 ### 03 — Charts and Insights
+Bar, Donut, and Line chart — which chart to use when?
 
-> Bar, Donut, and Line chart — which chart to use when?
-> Same numbers, different story.
-
-[![Try Lesson 3 Live](https://img.shields.io/badge/▶_Try_Lesson_3_Live-C95A35?style=for-the-badge)](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/03-charts-and-insights/)
-
-[📖 Read Lesson 3 Notes](./03-charts-and-insights/)
-
----
+**[▶ Try Lesson 3 Live](https://bagulgauri1818-max.github.[STRIPPED 68 bytes])** • [📖 Read Notes](./03-charts-and-insights/)
 
 ### 04 — Python for Data
+Same logic as Excel, new language. With a Run button.
 
-> Same logic as Excel, new language.
-> sum, max, min, len and print — with a Run button.
-
-[![Try Lesson 4 Live](https://img.shields.io/badge/▶_Try_Lesson_4_Live-C95A35?style=for-the-badge)](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/04-python-for-data/)
-
-[📖 Read Lesson 4 Notes](./04-python-for-data/)
-
----
+**[▶ Try Lesson 4 Live](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/04-python-for-data/)** • [📖 Read Notes](./04-python-for-data/)
 
 ### 05 — First Mini Project: My Day in Data
-
-> Coming next. Excel + Charts + Python together,
-> on one real day of data.
+Coming next.
 
 ---
 
