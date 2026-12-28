@@ -1,65 +1,54 @@
-# Learn With Gauri
+# Hi, I'm Gauri 👋
 
-### I am a beginner, learning in public.
-
-If you are also starting from zero, you are in the right place.
-No big words. No showing off. Just small projects, step by step.
+### Not stuck in one box. I build what excites me — code, games, ideas & more.
 
 **Create. Explore. Repeat.**
 
+I am a beginner learning in public, from zero.
+If you are also starting, you can learn with me.
+
 ---
 
-## 📊 Start Here — Data Analyst Folder
+## 📊 Start Here — My Data Analyst Folder
 
-**New here? Visit this first.**
+**New visitor? Click this first.**
 
-**[Open My Data Analyst Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/)**
+**[▶ Open Data Analyst Beginner Series](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/)**
 
-4 lessons live:
+4 lessons live, in simple English:
 - 01 — What Is Data?
-- 02 — Excel Basics, with live page
-- 03 — Charts and Insights, with live page
-- 04 — Python for Data, with live Run page
-
-[View Data Analyst notes on GitHub](./04-data-analyst-beginner/)
+- 02 — Excel Basics, try live
+- 03 — Charts and Insights, try live
+- 04 — Python for Data, click Run and try live
 
 ---
 
-## New Here? Follow This Path
+## 🌐 My Portfolio
 
-| Step | What you will learn |
-|---|---|
-| 1 | HTML — making a page |
-| 2 | CSS — making it beautiful |
-| 3 | JavaScript — making it move |
-| 4 | Games — choices and feelings |
-| 5 | 3D Worlds — walking inside |
-| 6 | Data Analyst — understanding numbers |
+**[bagulgauri1818-max.【entity-github¦canonical_name=GitHub】.io/portfolio](https://bagulgauri1818-max.github.io/portfolio/)**
 
 ---
 
-## How to use this repo
+## 🎨 Creative + 💻 Technical
 
-Every folder has 3 things:
+**Creative:** Posters, stories, games and small worlds.
+Things people can feel and connect with.
 
-1. **What I made**
-2. **What I learned**
-3. **What was difficult**
-
-Read in order. Try the code yourself. Change one thing. Break it. Fix it.
+**Technical:** Code, interactive pages and data.
+Building my Data Analyst path step by step, in the open.
 
 ---
 
-## About Me
+## 🌱 Learn With Gauri
 
-Hi, I'm Gauri. I don't like to stay in one box.
-I love to create — sometimes it's code, sometimes it's a game,
-sometimes it's data, sometimes it's something totally new.
+**[Open Learn With Gauri Repo](https://github.com/bagulgauri1818-max/learn-with-gauri)**
 
-**If it's interesting, I'll try to build it. And I'll write it here, so you can learn with me.**
+Every folder has: what I made, what I learned, what was difficult.
+Read in order. Try it yourself. Change one thing.
 
 ---
 
-*Beginner today. Better tomorrow.*
+> If it's interesting, I'll try to build it.
 
+*Beginner today, better tomorrow.*
 **codewithgauri**
