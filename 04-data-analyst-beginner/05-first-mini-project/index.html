@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Day in Data — First Mini Project | Learn With Gauri</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f7e8d5;color:#2b1a2e;padding:24px}
+.wrap{max-width:1060px;margin:auto}
+.back{font-weight:800;color:#c95a35;text-decoration:none}
+.tag{display:inline-block;background:#2b1a2e;color:#ffd98a;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700;margin-top:16px}
+h1{font-family:Georgia,serif;font-size:44px;font-weight:400;margin:14px 0 8px}
+h1 em{color:#c95a35}
+.sub{color:#665252;line-height:1.7;margin-bottom:22px;max-width:760px}
+.grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px}
+.card{background:#fffaf2;border:1px solid #f0dfca;border-radius:22px;padding:24px;box-shadow:0 16px 36px rgba(90,50,30,.10)}
+.card h2{font-family:Georgia,serif;font-size:25px;font-weight:400;margin-bottom:16px}
+table{width:100%;border-collapse:collapse}
+th{background:#2b1a2e;color:#fff;padding:12px;text-align:left}
+td{padding:11px 12px;border-bottom:1px solid #f0dfca}
+input{width:76px;padding:9px;border:1px solid #e5cfae;border-radius:10px;text-align:center;font-size:15px}
+.total{margin-top:16px;padding:15px;border-radius:14px;font-weight:800;text-align:center}
+.total.ok{background:#e4f2df;color:#2e6b34}
+.total.bad{background:#fbe3d9;color:#9a3d22}
+.bar-row{display:grid;grid-template-columns:86px 1fr 52px;gap:10px;align-items:center;margin:15px 0;font-size:14px}
+.track{height:24px;background:#f3e3cb;border-radius:20px;overflow:hidden}
+.bar{height:100%;background:linear-gradient(90deg,#e86a4a,#ffd98a);transition:.35s}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.stat{background:#fff3df;border:1px solid #f0dcba;border-radius:16px;padding:16px;text-align:center}
+.stat b{display:block;font-family:Georgia,serif;font-size:27px;font-weight:400;color:#c95a35}
+.stat span{font-size:13px;color:#665252}
+.python{margin-top:18px;background:#17101a;color:#b9f0c0;border-radius:18px;padding:20px;font-family:Consolas,monospace;font-size:14.5px;line-height:1.9;white-space:pre-wrap}
+.python .t{color:#ffd98a}
+.report{margin-top:18px;background:linear-gradient(135deg,#2b1a2e,#7a3428);color:#fff;border-radius:22px;padding:28px}
+.report h2{font-family:Georgia,serif;font-weight:400;font-size:30px;margin-bottom:12px}
+.report p{color:#f6e7d7;line-height:1.85;font-size:17px}
+.report strong{color:#ffd98a}
+.note{background:#fff3df;border:1px solid #f0dcba;border-radius:18px;padding:18px;line-height:1.7;color:#665252;margin-top:18px}
+.note b{color:#2b1a2e}
+@media(max-width:840px){.grid{grid-template-columns:1fr}h1{font-size:35px}body{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← Data Analyst Folder</a><br>
+<span class="tag">LESSON 05 • FIRST MINI PROJECT</span>
+<h1>My Day in Data<br><em>Where does my day really go?</em></h1>
+<p class="sub">Enter your yesterday in hours. This project uses Excel logic, a bar chart and Python logic together to make your data report.</p>
+
+<div class="grid">
+<div class="card">
+<h2>📋 Enter Your Day</h2>
+<table>
+<tr><th>Thing</th><th>Hours</th></tr>
+<tr><td>Sleep</td><td><input id="sleep" type="number" value="7" min="0" max="24"></td></tr>
+<tr><td>Phone</td><td><input id="phone" type="number" value="5" min="0" max="24"></td></tr>
+<tr><td>Study</td><td><input id="study" type="number" value="4" min="0" max="24"></td></tr>
+<tr><td>Family</td><td><input id="family" type="number" value="2" min="0" max="24"></td></tr>
+<tr><td>Alone</td><td><input id="alone" type="number" value="1" min="0" max="24"></td></tr>
+<tr><td>Other</td><td><input id="other" type="number" value="5" min="0" max="24"></td></tr>
+</table>
+<div class="total" id="totalBox"></div>
+<div class="note"><b>Project question:</b> Where does my day really go?<br>Not where I think. Where data says.</div>
+</div>
+
+<div class="card">
+<h2>📊 Your Day, Visual</h2>
+<div id="chart"></div>
+<div class="stats">
+<div class="stat"><b id="statMax">-</b><span>Highest</span></div>
+<div class="stat"><b id="statPhone">-</b><span>Phone % of day</span></div>
+<div class="stat"><b id="statStudy">-</b><span>Study hours</span></div>
+<div class="stat"><b id="statDiff">-</b><span>Phone minus Study</span></div>
+</div>
+<div class="python" id="pythonBox"></div>
+</div>
+</div>
+
+<div class="report">
+<h2>📄 Your Data Report</h2>
+<p id="reportText"></p>
+</div>
+
+<div class="note">
+<b>What I learned:</b> A project is one clear question answered with data.
+Excel, charts and Python are tools for the same question.
+The report is not the chart. The report is the insight.
+</div>
+</div>
+
+<script>
+const ids=['sleep','phone','study','family','alone','other'];
+const names=['Sleep','Phone','Study','Family','Alone','Other'];
+
+function update(){
+ const v=ids.map(id=>Math.max(0,Number(document.getElementById(id).value)||0));
+ const total=v.reduce((a,b)=>a+b,0);
+ const max=Math.max(...v), min=Math.min(...v);
+ const maxName=names[v.indexOf(max)], minName=names[v.indexOf(min)];
+ const phonePct=total?v[1]/total*100:0;
+ const diff=v[1]-v[2];
+
+ const totalBox=document.getElementById('totalBox');
+ totalBox.textContent = total===24
+   ? '✅ Total: 24 hours. Perfect day.'
+   : '⚠️ Total: '+total+' hours. A day has 24 hours, check your numbers.';
+ totalBox.className='total '+(total===24?'ok':'bad');
+
+ document.getElementById('chart').innerHTML=names.map((name,i)=>`
+  <div class="bar-row"><span>${name}</span>
+  <div class="track"><div class="bar" style="width:${max?v[i]/max*100:0}%"></div></div>
+  <b>${v[i]}h</b></div>`).join('');
+
+ document.getElementById('statMax').textContent=maxName+' '+max+'h';
+ document.getElementById('statPhone').textContent=phonePct.toFixed(1)+'%';
+ document.getElementById('statStudy').textContent=v[2]+'h';
+ document.getElementById('statDiff').textContent=(diff>0?'+':'')+diff+'h';
+
+ document.getElementById('pythonBox').innerHTML=
+`<span class="t"># Python logic, same as Lesson 4</span>
+hours = [${v.join(', ')}]
+print(sum(hours))  <span class="t"># ${total}</span>
+print(max(hours))  <span class="t"># ${max}</span>
+print(min(hours))  <span class="t"># ${min}</span>`;
+
+ document.getElementById('reportText').innerHTML=
+  `Most of your day went to <strong>${maxName}, ${max} hours</strong>. `+
+  `Least time went to <strong>${minName}, ${min} hour${min===1?'':'s'}</strong>. `+
+  `Phone took <strong>${v[1]} hours, ${phonePct.toFixed(1)}% of your day</strong>. `+
+  (diff>0
+   ? `That matters because phone was <strong>${diff} hour${diff===1?'':'s'} more than study</strong>. One small change tomorrow: move 1 hour from phone to study, and your report will change.`
+   : `Study was <strong>not less than phone</strong> today. That is a strong day. Protect this balance tomorrow.`);
+}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',update));
+update();
+</script>
+</body>
+</html>
