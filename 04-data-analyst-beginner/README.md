@@ -19,7 +19,8 @@ Simple lessons. Practical examples. No big words.
 | **02** | Excel Basics | 8 formulas: SUM, MAX, Percentage, IF | [▶ Open Live Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/02-excel-basics/) |
 | **03** | Charts and Insights | Bar, Donut, Line — which chart when? | [▶ Open Live Page](https://bagulgauri1818-max.github.[STRIPPED 68 bytes]) |
 | **04** | Python for Data | sum, max, min, print — click Run | [▶ Open Live Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/04-python-for-data/) |
-| **05** | First Mini Project | My Day in Data | Coming next |
+| **05** | First Mini Project ⭐ | My Day in Data — your data report | [▶ Open My Project](https://bagulgauri1818-max.github.[STRIPPED 67 bytes]) |
+| **06** | Cleaning Messy Data | Fix mistakes in real data | Coming next |
 
 ---
 
@@ -45,7 +46,12 @@ Same logic as Excel, new language. With a Run button.
 
 **[▶ Try Lesson 4 Live](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/04-python-for-data/)** • [📖 Read Notes](./04-python-for-data/)
 
-### 05 — First Mini Project: My Day in Data
+### 05 — First Mini Project: My Day in Data ⭐
+Where does my day really go? Excel, chart and Python together.
+
+**[▶ Open My Project Live](https://bagulgauri1818-max.github.[STRIPPED 67 bytes])** • [📖 Read Project Notes](./05-first-mini-project/)
+
+### 06 — Cleaning Messy Data
 Coming next.
 
 ---
