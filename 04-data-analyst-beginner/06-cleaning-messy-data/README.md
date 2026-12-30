@@ -3,7 +3,7 @@
 Data Analyst Beginner Series by Gauri
 Lesson 6 of my learning path
 
-**Try this lesson live:** [Open Interactive Cleaning Page](https://bagulgauri1818-max.github.[STRIPPED 68 bytes])
+**Try this lesson live:** <a href="https://bagulgauri1818-max.github.[STRIPPED 68 bytes]">Open Interactive Cleaning Page</a>
 
 See messy data. Click clean. Watch it become usable.
 No installation needed.
