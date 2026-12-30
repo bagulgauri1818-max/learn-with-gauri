@@ -7,7 +7,7 @@ Simple lessons. Practical examples. No big words.
 
 **Start from Lesson 1. Go in order. Small step, daily.**
 
-**[▶ Open Live Lessons Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/)**
+**▶ Open Live Lessons Page:** <a href="https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/">Click Here</a>
 
 ---
 
@@ -20,7 +20,8 @@ Simple lessons. Practical examples. No big words.
 | **03** | Charts and Insights | Bar, Donut, Line — which chart when? | [▶ Open Live Page](https://bagulgauri1818-max.github.[STRIPPED 68 bytes]) |
 | **04** | Python for Data | sum, max, min, print — click Run | [▶ Open Live Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/04-python-for-data/) |
 | **05** | First Mini Project ⭐ | My Day in Data — your data report | [▶ Open My Project](https://bagulgauri1818-max.github.[STRIPPED 67 bytes]) |
-| **06** | Cleaning Messy Data | Fix mistakes in real data | Coming next |
+| **06** | Cleaning Messy Data | Fix duplicates, missing and wrong formats | [▶ Open Live Page](https://bagulgauri1818-max.github.[STRIPPED 68 bytes]) |
+| **07** | SQL Basics | Asking questions to big data | Coming next |
 
 ---
 
@@ -52,6 +53,11 @@ Where does my day really go? Excel, chart and Python together.
 **[▶ Open My Project Live](https://bagulgauri1818-max.github.[STRIPPED 67 bytes])** • [📖 Read Project Notes](./05-first-mini-project/)
 
 ### 06 — Cleaning Messy Data
+Fix the data first, then trust the answer.
+
+**[▶ Try Lesson 6 Live](https://bagulgauri1818-max.github.[STRIPPED 68 bytes])** • [📖 Read Notes](./06-cleaning-messy-data/)
+
+### 07 — SQL Basics: Asking Questions to Data
 Coming next.
 
 ---
