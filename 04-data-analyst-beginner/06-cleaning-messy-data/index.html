@@ -26,7 +26,7 @@ button{width:100%;text-align:left;border:1px solid #e5cfae;background:#fff3df;pa
 button small{display:block;font-weight:400;color:#665252;margin-top:3px}
 button.done{background:#2b1a2e;color:#ffd98a;border-color:#2b1a2e}
 button.done small{color:#f6e7d7}
-button:disabled{cursor:default}
+.reset{background:#c95a35;color:#fff;border-color:#c95a35;text-align:center;font-size:16px;margin-top:6px}
 .insight{margin-top:18px;background:linear-gradient(135deg,#2b1a2e,#7a3428);color:#fff;border-radius:22px;padding:26px}
 .insight h2{font-family:Georgia,serif;font-weight:400;font-size:28px;margin-bottom:9px}
 .insight p{color:#f6e7d7;line-height:1.8}
@@ -45,7 +45,7 @@ button:disabled{cursor:default}
 <div class="grid">
 <div class="card">
 <h2>🧹 Your Data Table</h2>
-<p class="score" id="score">Problems found: 5 / 5 still dirty</p>
+<p class="score" id="score"></p>
 <table>
 <tr><th>Thing</th><th>Hours</th></tr>
 <tbody id="tbody"></tbody>
@@ -54,17 +54,14 @@ button:disabled{cursor:default}
 
 <div class="card">
 <h2>✅ Cleaning Checklist</h2>
-<button data-fix="names">1. Fix names and spaces<small>" Phone" and "phone" become one: Phone</small></button>
-<button data-fix="duplicate">2. Remove duplicate row<small>Phone appears two times. Keep one.</small></button>
-<button data-fix="missing">3. Mark missing value<small>Study is empty. Mark it, do not hide it.</small></button>
-<button data-fix="format">4. Fix number format<small>"5 hours" and "five" become number 5</small></button>
-<button data-fix="impossible">5. Remove impossible value<small>Sleep 30 cannot happen in a 24 hour day</small></button>
+<div id="buttons"></div>
+<button class="reset" id="resetBtn">🔄 Start Again — Messy Data Wapas Lao</button>
 </div>
 </div>
 
 <div class="insight">
 <h2>💡 Insight</h2>
-<p id="insightText">Do not trust this data yet. Clean it first, then read the insight.</p>
+<p id="insightText"></p>
 </div>
 
 <div class="note">
@@ -75,7 +72,7 @@ Do not hide a missing value, mark it clearly.
 </div>
 
 <script>
-let rows=[
+const rows=[
  {name:'Sleep', hours:'7', bad:[]},
  {name:' Phone', hours:'5 hours', bad:['names','format']},
  {name:'phone', hours:'5', bad:['duplicate']},
@@ -85,11 +82,27 @@ let rows=[
  {name:'Other', hours:'five', bad:['format']},
  {name:'Sleep', hours:'30', bad:['impossible']}
 ];
-const fixed=new Set();
+const tasks=[
+ ['names','1. Fix names and spaces','" Phone" and "phone" become one: Phone'],
+ ['duplicate','2. Remove duplicate row','Phone appears two times. Keep one.'],
+ ['missing','3. Mark missing value','Study is empty. Mark it, do not hide it.'],
+ ['format','4. Fix number format','"5 hours" and "five" become number 5'],
+ ['impossible','5. Remove impossible value','Sleep 30 cannot happen in a 24 hour day']
+];
+let fixed=new Set();
+
+function renderButtons(){
+ document.getElementById('buttons').innerHTML=tasks.map(([key,title,small])=>
+  `<button data-fix="${key}" class="${fixed.has(key)?'done':''}" ${fixed.has(key)?'disabled':''}>
+   ${fixed.has(key)?'✅ ':''}${title}<small>${small}</small></button>`).join('');
+ document.querySelectorAll('button[data-fix]').forEach(btn=>{
+  btn.onclick=()=>{ fixed.add(btn.dataset.fix); render(); };
+ });
+}
 
 function render(){
- const tbody=document.getElementById('tbody');
- tbody.innerHTML=rows.map(row=>{
+ renderButtons();
+ document.getElementById('tbody').innerHTML=rows.map(row=>{
   const stillBad=row.bad.filter(p=>!fixed.has(p));
   const gone=(row.bad.includes('duplicate')&&fixed.has('duplicate'))||
              (row.bad.includes('impossible')&&fixed.has('impossible'));
@@ -101,7 +114,7 @@ function render(){
   }
   if(fixed.has('missing')&&row.bad.includes('missing')) hours='Missing';
   const cls=gone?'gone':(stillBad.length?'bad':(row.bad.length?'fixed':''));
-  return `<tr class="${cls}"><td>${name===''?'':name}</td><td>${hours===''?'— empty —':hours}</td></tr>`;
+  return `<tr class="${cls}"><td>${name}</td><td>${hours===''?'— empty —':hours}</td></tr>`;
  }).join('');
 
  const left=5-fixed.size;
@@ -109,24 +122,18 @@ function render(){
    left===0 ? '🎉 All 5 problems cleaned. Data is usable now.'
             : `Problems cleaned: ${fixed.size} / 5 • ${left} still dirty`;
 
- if(left===0){
-  document.getElementById('insightText').innerHTML=
-   'Now we can trust the data. Clean total of known hours is <strong>20</strong> '+
-   '(Sleep 7 + Phone 5 + Family 2 + Alone 1 + Other 5). '+
-   'Study is <strong>missing</strong>, so we say that clearly instead of guessing. '+
-   'Before cleaning, the same table would have given a wrong total.';
- }
+ document.getElementById('insightText').innerHTML = left===0
+  ? 'Now we can trust the data. Clean total of known hours is <strong>20</strong> '+
+    '(Sleep 7 + Phone 5 + Family 2 + Alone 1 + Other 5). '+
+    'Study is <strong>missing</strong>, so we say that clearly instead of guessing. '+
+    'Before cleaning, the same table would have given a wrong total.'
+  : 'Do not trust this data yet. Clean it first, then read the insight.';
 }
 
-document.querySelectorAll('button[data-fix]').forEach(btn=>{
- btn.onclick=()=>{
-  fixed.add(btn.dataset.fix);
-  btn.classList.add('done');
-  btn.disabled=true;
-  btn.innerHTML='✅ '+btn.innerHTML;
-  render();
- };
-});
+document.getElementById('resetBtn').onclick=()=>{
+ fixed=new Set();
+ render();
+};
 render();
 </script>
 </body>
