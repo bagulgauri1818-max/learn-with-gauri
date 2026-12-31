@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07 — SQL Basics | Learn With Gauri</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f7e8d5;color:#2b1a2e;padding:28px 18px 44px}
+.wrap{max-width:860px;margin:auto}
+.tag{display:inline-block;background:#2b1a2e;color:#ffd98a;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700}
+h1{font-family:Georgia,serif;font-size:42px;font-weight:400;margin:16px 0 10px}
+h1 em{color:#c95a35}
+.sub{color:#665252;line-height:1.7;margin-bottom:24px}
+.card{background:#fffaf2;border:1px solid #f0dfca;border-radius:22px;padding:24px;margin-bottom:18px;box-shadow:0 14px 32px rgba(90,50,30,.10)}
+.card h2{font-family:Georgia,serif;font-weight:400;font-size:26px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+th{background:#2b1a2e;color:#ffd98a;text-align:left;padding:11px 14px}
+td{padding:11px 14px;border-top:1px solid #f0dfca}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+button{background:#fffaf2;border:2px solid #e8d3b8;color:#2b1a2e;font-weight:800;font-size:15px;padding:16px;border-radius:16px;cursor:pointer;text-align:left}
+button:hover,button.active{border-color:#c95a35;background:#fff3df}
+button small{display:block;color:#8a7466;font-weight:400;margin-top:4px}
+.sql{background:#2b1a2e;color:#ffd98a;font-family:Consolas,monospace;font-size:16px;line-height:1.7;padding:18px 20px;border-radius:16px;white-space:pre-wrap;margin-bottom:16px}
+.meaning{color:#665252;line-height:1.7;margin-bottom:16px}
+.result-title{font-weight:800;color:#c95a35;margin-bottom:10px}
+.insight{background:#fff3df;border:1px solid #f0dfca;border-radius:16px;padding:18px;line-height:1.7}
+.footer{text-align:center;color:#665252;line-height:1.8;margin-top:26px}
+.footer a{color:#c95a35;font-weight:800}
+@media(max-width:640px){.btns{grid-template-columns:1fr}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="tag">LESSON 07 • DATA ANALYST BEGINNER SERIES</span>
+<h1>🗄️ SQL Basics<br><em>Asking Questions to Data</em></h1>
+<p class="sub">SQL is a language to ask questions to data. Click a question below. See the SQL words, and see how the result table changes.</p>
+
+<div class="card">
+<h2>Our table: my_day</h2>
+<table>
+<tr><th>thing</th><th>hours</th><th>type</th></tr>
+<tr><td>Sleep</td><td>7</td><td>Rest</td></tr>
+<tr><td>Phone</td><td>5</td><td>Screen</td></tr>
+<tr><td>Study</td><td>3</td><td>Work</td></tr>
+<tr><td>Family</td><td>2</td><td>People</td></tr>
+<tr><td>Alone</td><td>1</td><td>Rest</td></tr>
+<tr><td>Other</td><td>5</td><td>Other</td></tr>
+<tr><td>Work</td><td>6</td><td>Work</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>Ask a question 👇</h2>
+<div class="btns">
+<button onclick="run(0,this)">1. Show me everything<small>SELECT *</small></button>
+<button onclick="run(1,this)">2. Only thing and hours<small>SELECT thing, hours</small></button>
+<button onclick="run(2,this)">3. Only big values, hours &gt; 4<small>WHERE</small></button>
+<button onclick="run(3,this)">4. Big to small order<small>ORDER BY ... DESC</small></button>
+<button onclick="run(4,this)">5. Only Work type<small>WHERE type = 'Work'</small></button>
+<button onclick="run(5,this)">6. Count rows and total hours<small>COUNT and SUM</small></button>
+</div>
+
+<div class="sql" id="sql">Click a question above 👆</div>
+<p class="meaning" id="meaning">The SQL query will come here, in simple words.</p>
+<p class="result-title" id="rtitle"></p>
+<div id="result"></div>
+</div>
+
+<div class="insight">
+<strong>Remember 5 words:</strong><br>
+SELECT = what to show &nbsp;•&nbsp; FROM = from which table &nbsp;•&nbsp; WHERE = only which rows<br>
+ORDER BY = in which order &nbsp;•&nbsp; COUNT / SUM = count and total<br><br>
+Same logic as Excel and Python. Only language changes.
+</div>
+
+<p class="footer">
+Beginner today, better tomorrow.<br>
+<a href="../">← Back to all Data Analyst lessons</a>
+</p>
+</div>
+
+<script>
+const data=[
+["Sleep",7,"Rest"],["Phone",5,"Screen"],["Study",3,"Work"],
+["Family",2,"People"],["Alone",1,"Rest"],["Other",5,"Other"],["Work",6,"Work"]
+];
+const qs=[
+{sql:"SELECT * FROM my_day;",
+ meaning:"SELECT means show me. * means all columns. FROM my_day means from this table.",
+ cols:["thing","hours","type"], rows:data},
+{sql:"SELECT thing, hours FROM my_day;",
+ meaning:"We ask only two columns. Type column will not show. Ask only what you need.",
+ cols:["thing","hours"], rows:data.map(r=>[r[0],r[1]])},
+{sql:"SELECT thing, hours\nFROM my_day\nWHERE hours > 4;",
+ meaning:"WHERE means only those rows where this is true. This is filtering, same as Excel filter.",
+ cols:["thing","hours"], rows:data.filter(r=>r[1]>4).map(r=>[r[0],r[1]])},
+{sql:"SELECT thing, hours\nFROM my_day\nORDER BY hours DESC;",
+ meaning:"ORDER BY means arrange in order. DESC means big to small. Now Sleep biggest, Alone smallest, clear in one look.",
+ cols:["thing","hours"], rows:[...data].sort((a,b)=>b[1]-a[1]).map(r=>[r[0],r[1]])},
+{sql:"SELECT thing, hours\nFROM my_day\nWHERE type = 'Work';",
+ meaning:"WHERE can also check words, not only numbers. Words come in single quotes: 'Work'.",
+ cols:["thing","hours"], rows:data.filter(r=>r[2]==="Work").map(r=>[r[0],r[1]])},
+{sql:"SELECT COUNT(*), SUM(hours) FROM my_day;",
+ meaning:"COUNT counts rows: 7. SUM adds hours: 29. Wait, one day is 24 hours. 29 means data has a mistake. Cleaning first, always.",
+ cols:["count","total hours"], rows:[[7,29]]}
+];
+function run(i,btn){
+document.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+const q=qs[i];
+document.getElementById("sql").textContent=q.sql;
+document.getElementById("meaning").textContent=q.meaning;
+document.getElementById("rtitle").textContent="Result: "+q.rows.length+" row(s)";
+let h="<table><tr>"+q.cols.map(c=>"<th>"+c+"</th>").join("")+"</tr>";
+q.rows.forEach(r=>{h+="<tr>"+r.map(c=>"<td>"+c+"</td>").join("")+"</tr>"});
+h+="</table>";
+document.getElementById("result").innerHTML=h;
+}
+</script>
+</body>
+</html>
