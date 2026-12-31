@@ -17,11 +17,12 @@ Simple lessons. Practical examples. No big words.
 |---|---|---|---|
 | **01** | What Is Data? | Make one table, find one insight | [Read →](./01-what-is-data/) |
 | **02** | Excel Basics | 8 formulas: SUM, MAX, Percentage, IF | [▶ Open Live Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/02-excel-basics/) |
-| **03** | Charts and Insights | Bar, Donut, Line — which chart when? | [▶ Open Live Page](https://bagulgauri1818-max.github.[STRIPPED 68 bytes]) |
+| **03** | Charts and Insights | Bar, Donut, Line — which chart when? | [▶ Open Live Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/03-charts-and-insights/) |
 | **04** | Python for Data | sum, max, min, print — click Run | [▶ Open Live Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/04-python-for-data/) |
-| **05** | First Mini Project ⭐ | My Day in Data — your data report | [▶ Open My Project](https://bagulgauri1818-max.github.[STRIPPED 67 bytes]) |
-| **06** | Cleaning Messy Data | Fix duplicates, missing and wrong formats | [▶ Open Live Page](https://bagulgauri1818-max.github.[STRIPPED 68 bytes]) |
-| **07** | SQL Basics | Asking questions to big data | Coming next |
+| **05** | First Mini Project ⭐ | My Day in Data — your data report | [▶ Open My Project](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/05-first-mini-project/) |
+| **06** | Cleaning Messy Data | Fix duplicates, missing and wrong formats | [▶ Open Live Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/06-cleaning-messy-data/) |
+| **07** | SQL Basics | Ask questions to data, click and see result | [▶ Open Live Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/07-sql-basics/) |
+| **08** | Coming Next | Next lesson is on the way | Coming next |
 
 ---
 
@@ -40,7 +41,7 @@ Daily life example. Sleep, phone, study. One table, one insight.
 ### 03 — Charts and Insights
 Bar, Donut, and Line chart — which chart to use when?
 
-**[▶ Try Lesson 3 Live](https://bagulgauri1818-max.github.[STRIPPED 68 bytes])** • [📖 Read Notes](./03-charts-and-insights/)
+**[▶ Try Lesson 3 Live](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/03-charts-and-insights/)** • [📖 Read Notes](./03-charts-and-insights/)
 
 ### 04 — Python for Data
 Same logic as Excel, new language. With a Run button.
@@ -50,15 +51,20 @@ Same logic as Excel, new language. With a Run button.
 ### 05 — First Mini Project: My Day in Data ⭐
 Where does my day really go? Excel, chart and Python together.
 
-**[▶ Open My Project Live](https://bagulgauri1818-max.github.[STRIPPED 67 bytes])** • [📖 Read Project Notes](./05-first-mini-project/)
+**[▶ Open My Project Live](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/05-first-mini-project/)** • [📖 Read Project Notes](./05-first-mini-project/)
 
 ### 06 — Cleaning Messy Data
 Fix the data first, then trust the answer.
 
-**[▶ Try Lesson 6 Live](https://bagulgauri1818-max.github.[STRIPPED 68 bytes])** • [📖 Read Notes](./06-cleaning-messy-data/)
+**[▶ Try Lesson 6 Live](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/06-cleaning-messy-data/)** • [📖 Read Notes](./06-cleaning-messy-data/)
 
 ### 07 — SQL Basics: Asking Questions to Data
-Coming next.
+SELECT, FROM, WHERE, ORDER BY. Click a question, watch the result change.
+
+**[▶ Try Lesson 7 Live](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/07-sql-basics/)** • [📖 Read Notes](./07-sql-basics/)
+
+### 08 — Coming Next
+Next lesson is on the way.
 
 ---
 
