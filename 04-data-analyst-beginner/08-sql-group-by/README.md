@@ -14,18 +14,18 @@ No installation needed.
 
 **GROUP BY means: make groups, then calculate for each group.**
 
-Lesson 7 me we asked:
+In Lesson 7 we asked:
 Show me only Work rows.
 
-Lesson 8 me we ask:
-Work ka total kitna? Rest ka total kitna? Screen ka total kitna?
+In Lesson 8 we ask:
+What is the total of Work? What is the total of Rest? What is the total of Screen?
 
-Ek-ek row nahi. Group ka total.
+Not one row. The total of the group.
 
 Think of it like this:
-School me students ko class ke hisab se group karo.
-Phir har class me kitne students hai, count karo.
-Data me bhi wahi: type ke hisab se group, phir total.
+In school, group students by class.
+Then count how many students are in each class.
+In data also: group by type, then calculate the total.
 
 ---
 
@@ -43,9 +43,9 @@ Table name: my_day
 | Other | 5 | Other |
 | Work | 6 | Work |
 
-Dhyan do: Rest do baar hai, Sleep aur Alone.
-Work do baar hai, Study aur Work.
-GROUP BY inko ek group me jod dega.
+Notice: Rest comes two times, Sleep and Alone.
+Work comes two times, Study and Work.
+GROUP BY will join them into one group.
 
 ---
 
@@ -55,8 +55,8 @@ GROUP BY inko ek group me jod dega.
     FROM my_day
     GROUP BY type;
 
-- GROUP BY type means: type ke hisab se group banao
-- SUM(hours) means: har group ke hours jodo
+- GROUP BY type means: make groups by type
+- SUM(hours) means: add hours in each group
 
 Result:
 
@@ -68,8 +68,8 @@ Result:
 | People | 2 |
 | Other | 5 |
 
-7 rows gayi, 5 groups aye.
-Insight: Work sabse zyada hai, 9 hours. Rest dusra hai, 8 hours.
+7 rows went in, 5 groups came out.
+Insight: Work is the biggest, 9 hours. Rest is second, 8 hours.
 
 ## Question 2: How many things in each type?
 
@@ -77,7 +77,7 @@ Insight: Work sabse zyada hai, 9 hours. Rest dusra hai, 8 hours.
     FROM my_day
     GROUP BY type;
 
-- COUNT(*) means: har group me kitni rows hai
+- COUNT(*) means: how many rows are in each group
 
 Result:
 
@@ -95,7 +95,7 @@ Result:
     FROM my_day
     GROUP BY type;
 
-- AVG means: average, har group ka
+- AVG means: average of each group
 
 Result:
 
@@ -107,8 +107,8 @@ Result:
 | People | 2 |
 | Other | 5 |
 
-Work total zyada hai, lekin average Screen aur Other ka zyada hai.
-Total aur average alag story batate hai. Dono dekhna chahiye.
+Work total is biggest, but Screen and Other average is bigger.
+Total and average tell different stories. See both.
 
 ## Question 4: Groups in order, big total first
 
@@ -117,8 +117,8 @@ Total aur average alag story batate hai. Dono dekhna chahiye.
     GROUP BY type
     ORDER BY total DESC;
 
-- AS total means: SUM(hours) ko naya naam do, total
-- ORDER BY total DESC means: bade total se chhote tak
+- AS total means: give SUM(hours) a new name, total
+- ORDER BY total DESC means: big total to small total
 
 Result:
 
@@ -130,7 +130,7 @@ Result:
 | Other | 5 |
 | People | 2 |
 
-Ab ranking clear hai ek look me.
+Now the ranking is clear in one look.
 
 ## Question 5: Only big groups, total more than 5
 
@@ -139,9 +139,9 @@ Ab ranking clear hai ek look me.
     GROUP BY type
     HAVING SUM(hours) > 5;
 
-- HAVING means: group banne ke baad filter karo
-- WHERE row ko filter karta hai, group banne se pehle
-- HAVING group ko filter karta hai, group banne ke baad
+- HAVING means: filter after groups are made
+- WHERE filters rows, before grouping
+- HAVING filters groups, after grouping
 
 Result:
 
@@ -150,35 +150,35 @@ Result:
 | Rest | 8 |
 | Work | 9 |
 
-Screen aur Other ka total 5 hai, 5 se zyada nahi, isliye bahar.
+Screen and Other total is 5, not more than 5, so they are out.
 
 ---
 
-## WHERE vs HAVING, confusion khatam
+## WHERE vs HAVING, confusion finished
 
-| Word | Kab kaam karta hai | Example |
+| Word | When it works | Example |
 |---|---|---|
-| WHERE | Group banne se pehle, ek-ek row par | WHERE hours > 4 |
-| HAVING | Group banne ke baad, group ke total par | HAVING SUM(hours) > 5 |
+| WHERE | Before grouping, on each row | WHERE hours > 4 |
+| HAVING | After grouping, on group total | HAVING SUM(hours) > 5 |
 
-Yaad rakhne ka tareeka:
-WHERE = pehle chhano, phir group karo.
-HAVING = pehle group karo, phir chhano.
+Easy way to remember:
+WHERE = filter first, then group.
+HAVING = group first, then filter.
 
 ---
 
-## SQL order yaad rakho
+## Remember the SQL order
 
-Har query is order me likhi jati hai:
+Every query is written in this order:
 
-1. SELECT — kya dikhana hai
-2. FROM — kis table se
-3. WHERE — kaunsi rows, group se pehle
-4. GROUP BY — kis hisab se group
-5. HAVING — kaunse groups, group ke baad
-6. ORDER BY — kis order me
+1. SELECT — what to show
+2. FROM — from which table
+3. WHERE — which rows, before grouping
+4. GROUP BY — group by what
+5. HAVING — which groups, after grouping
+6. ORDER BY — in which order
 
-Order galat, to query galat. Ye 6 line yaad kar lo.
+Wrong order, wrong query. Remember these 6 lines.
 
 ---
 
@@ -187,25 +187,25 @@ Order galat, to query galat. Ye 6 line yaad kar lo.
 Open the live page and click all 5 questions.
 Then answer without looking:
 
-1. Rest ka total 8 kaise aya? Kaunsi do rows judi?
-2. WHERE aur HAVING me kya farak hai, apne words me?
-3. Agar type ki jagah thing par GROUP BY kare to kya hoga?
+1. How did Rest total become 8? Which two rows joined?
+2. What is the difference between WHERE and HAVING, in your own words?
+3. If we GROUP BY thing instead of type, what will happen?
 
 ---
 
 ## What I learned
 
-- GROUP BY group banata hai, phir har group par calculation hoti hai.
-- SUM, COUNT, AVG group ke saath use hote hai.
-- AS se result column ko saaf naam milta hai.
-- WHERE row filter hai, HAVING group filter hai.
-- Query ka order fixed hai: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY.
+- GROUP BY makes groups, then calculation happens on each group.
+- SUM, COUNT, AVG are used with groups.
+- AS gives a clean name to the result column.
+- WHERE is row filter, HAVING is group filter.
+- Query order is fixed: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY.
 
 ## What was difficult
 
-At first GROUP BY samajh nahi aya, rows gayab kyu ho gayi.
-Then I understood: rows gayab nahi hui, woh group me jud gayi.
-7 rows se 5 groups bane, kyunki Rest aur Work do-do baar the.
+At first I did not understand GROUP BY. Why did rows disappear?
+Then I understood: rows did not disappear, they joined into groups.
+7 rows became 5 groups, because Rest and Work came two times each.
 
 ---
 
