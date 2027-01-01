@@ -22,7 +22,8 @@ Simple lessons. Practical examples. No big words.
 | **05** | First Mini Project ⭐ | My Day in Data — your data report | [▶ Open My Project](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/05-first-mini-project/) |
 | **06** | Cleaning Messy Data | Fix duplicates, missing and wrong formats | [▶ Open Live Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/06-cleaning-messy-data/) |
 | **07** | SQL Basics | Ask questions to data, click and see result | [▶ Open Live Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/07-sql-basics/) |
-| **08** | Coming Next | Next lesson is on the way | Coming next |
+| **08** | SQL Part 2: GROUP BY | Make groups, total and average by type | [▶ Open Live Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/08-sql-group-by/) |
+| **09** | Coming Next | Next lesson is on the way | Coming next |
 
 ---
 
@@ -63,7 +64,12 @@ SELECT, FROM, WHERE, ORDER BY. Click a question, watch the result change.
 
 **[▶ Try Lesson 7 Live](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/07-sql-basics/)** • [📖 Read Notes](./07-sql-basics/)
 
-### 08 — Coming Next
+### 08 — SQL Part 2: GROUP BY
+Make groups, then calculate for each group. WHERE vs HAVING, confusion finished.
+
+**[▶ Try Lesson 8 Live](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/08-sql-group-by/)** • [📖 Read Notes](./08-sql-group-by/)
+
+### 09 — Coming Next
 Next lesson is on the way.
 
 ---
