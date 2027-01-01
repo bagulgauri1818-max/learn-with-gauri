@@ -1,220 +1,92 @@
-# 08 — SQL Part 2: GROUP BY
+# 📊 Data Analyst — Beginner Series
 
-Data Analyst Beginner Series by Gauri<br>
-Lesson 8 of my learning path
+### Learn Data With Gauri
 
-**Try this lesson live:** <a href="https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/08-sql-group-by/">Open Interactive GROUP BY Page</a>
+I am starting Data Analyst from zero, in public.<br>
+Simple lessons. Practical examples. No big words.
 
-Click a question. See the SQL. Watch groups and totals change.<br>
-No installation needed.
+**Start from Lesson 1. Go in order. Small step, daily.**
 
----
-
-## In simple words
-
-**GROUP BY means: make groups, then calculate for each group.**
-
-In Lesson 7 we asked:<br>
-Show me only Work rows.
-
-In Lesson 8 we ask:<br>
-What is the total of Work?<br>
-What is the total of Rest?<br>
-What is the total of Screen?
-
-Not one row. The total of the group.
-
-Think of it like this:<br>
-In school, group students by class.<br>
-Then count how many students are in each class.<br>
-In data also: group by type, then calculate the total.
+**▶ Open Live Lessons Page:** <a href="https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/">Click Here</a>
 
 ---
 
-## Our example table
+## 🗺️ Your Learning Path
 
-Table name: my_day
-
-| thing | hours | type |
-|---|---:|---|
-| Sleep | 7 | Rest |
-| Phone | 5 | Screen |
-| Study | 3 | Work |
-| Family | 2 | People |
-| Alone | 1 | Rest |
-| Other | 5 | Other |
-| Work | 6 | Work |
-
-Notice: Rest comes two times, Sleep and Alone.<br>
-Work comes two times, Study and Work.<br>
-GROUP BY will join them into one group.
+| Lesson | Topic | What you will do | Try Live |
+|---|---|---|---|
+| **01** | What Is Data? | Make one table, find one insight | [Read →](./01-what-is-data/) |
+| **02** | Excel Basics | 8 formulas: SUM, MAX, Percentage, IF | [▶ Open Live Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/02-excel-basics/) |
+| **03** | Charts and Insights | Bar, Donut, Line — which chart when? | [▶ Open Live Page](https://bagulgauri1818-max.github.[STRIPPED 68 bytes]) |
+| **04** | Python for Data | sum, max, min, print — click Run | [▶ Open Live Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/04-python-for-data/) |
+| **05** | First Mini Project ⭐ | My Day in Data — your data report | [▶ Open My Project](https://bagulgauri1818-max.github.[STRIPPED 67 bytes]) |
+| **06** | Cleaning Messy Data | Fix duplicates, missing and wrong formats | [▶ Open Live Page](https://bagulgauri1818-max.github.[STRIPPED 68 bytes]) |
+| **07** | SQL Basics | Ask questions to data, click and see result | [▶ Open Live Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/07-sql-basics/) |
+| **08** | SQL Part 2: GROUP BY | Make groups, total and average by type | [▶ Open Live Page](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/08-sql-group-by/) |
+| **09** | Coming Next | Next lesson is on the way | Coming next |
 
 ---
 
-## Question 1: Total hours by type
+## 📚 Lessons
 
-    SELECT type, SUM(hours)
-    FROM my_day
-    GROUP BY type;
+### 01 — What Is Data?
+Daily life example. Sleep, phone, study. One table, one insight.
 
-- GROUP BY type means: make groups by type
-- SUM(hours) means: add hours in each group
+[📖 Read Lesson 1](./01-what-is-data/)
 
-Result:
+### 02 — Excel Basics
+8 formulas every beginner should know.
 
-| type | total hours |
-|---|---:|
-| Rest | 8 |
-| Screen | 5 |
-| Work | 9 |
-| People | 2 |
-| Other | 5 |
+**[▶ Try Lesson 2 Live](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/02-excel-basics/)** • [📖 Read Notes](./02-excel-basics/)
 
-7 rows went in, 5 groups came out.<br>
-Insight: Work is the biggest, 9 hours. Rest is second, 8 hours.
+### 03 — Charts and Insights
+Bar, Donut, and Line chart — which chart to use when?
 
-## Question 2: How many things in each type?
+**[▶ Try Lesson 3 Live](https://bagulgauri1818-max.github.[STRIPPED 68 bytes])** • [📖 Read Notes](./03-charts-and-insights/)
 
-    SELECT type, COUNT(*)
-    FROM my_day
-    GROUP BY type;
+### 04 — Python for Data
+Same logic as Excel, new language. With a Run button.
 
-- COUNT(*) means: how many rows are in each group
+**[▶ Try Lesson 4 Live](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/04-python-for-data/)** • [📖 Read Notes](./04-python-for-data/)
 
-Result:
+### 05 — First Mini Project: My Day in Data ⭐
+Where does my day really go? Excel, chart and Python together.
 
-| type | count |
-|---|---:|
-| Rest | 2 |
-| Screen | 1 |
-| Work | 2 |
-| People | 1 |
-| Other | 1 |
+**[▶ Open My Project Live](https://bagulgauri1818-max.github.[STRIPPED 67 bytes])** • [📖 Read Project Notes](./05-first-mini-project/)
 
-## Question 3: Average hours by type
+### 06 — Cleaning Messy Data
+Fix the data first, then trust the answer.
 
-    SELECT type, AVG(hours)
-    FROM my_day
-    GROUP BY type;
+**[▶ Try Lesson 6 Live](https://bagulgauri1818-max.github.[STRIPPED 68 bytes])** • [📖 Read Notes](./06-cleaning-messy-data/)
 
-- AVG means: average of each group
+### 07 — SQL Basics: Asking Questions to Data
+SELECT, FROM, WHERE, ORDER BY. Click a question, watch the result change.
 
-Result:
+**[▶ Try Lesson 7 Live](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/07-sql-basics/)** • [📖 Read Notes](./07-sql-basics/)
 
-| type | average hours |
-|---|---:|
-| Rest | 4 |
-| Screen | 5 |
-| Work | 4.5 |
-| People | 2 |
-| Other | 5 |
+### 08 — SQL Part 2: GROUP BY
+Make groups, then calculate for each group. WHERE vs HAVING, confusion finished.
 
-Work total is biggest, but Screen and Other average is bigger.<br>
-Total and average tell different stories. See both.
+**[▶ Try Lesson 8 Live](https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/08-sql-group-by/)** • [📖 Read Notes](./08-sql-group-by/)
 
-## Question 4: Groups in order, big total first
-
-    SELECT type, SUM(hours) AS total
-    FROM my_day
-    GROUP BY type
-    ORDER BY total DESC;
-
-- AS total means: give SUM(hours) a new name, total
-- ORDER BY total DESC means: big total to small total
-
-Result:
-
-| type | total |
-|---|---:|
-| Work | 9 |
-| Rest | 8 |
-| Screen | 5 |
-| Other | 5 |
-| People | 2 |
-
-Now the ranking is clear in one look.
-
-## Question 5: Only big groups, total more than 5
-
-    SELECT type, SUM(hours) AS total
-    FROM my_day
-    GROUP BY type
-    HAVING SUM(hours) > 5;
-
-- HAVING means: filter after groups are made
-- WHERE filters rows, before grouping
-- HAVING filters groups, after grouping
-
-Result:
-
-| type | total |
-|---|---:|
-| Rest | 8 |
-| Work | 9 |
-
-Screen and Other total is 5, not more than 5, so they are out.
+### 09 — Coming Next
+Next lesson is on the way.
 
 ---
 
-## WHERE vs HAVING, confusion finished
+## 🌱 How to Learn Here
 
-| Word | When it works | Example |
-|---|---|---|
-| WHERE | Before grouping, on each row | WHERE hours > 4 |
-| HAVING | After grouping, on group total | HAVING SUM(hours) > 5 |
+**Step 1 — Read** the lesson in simple words
 
-Easy way to remember:<br>
-WHERE = filter first, then group.<br>
-HAVING = group first, then filter.
+**Step 2 — Try Live** and change the numbers yourself
 
----
+**Step 3 — Write** one insight in your own words
 
-## Remember the SQL order
-
-Every query is written in this order:
-
-1. SELECT — what to show
-2. FROM — from which table
-3. WHERE — which rows, before grouping
-4. GROUP BY — group by what
-5. HAVING — which groups, after grouping
-6. ORDER BY — in which order
-
-Wrong order, wrong query. Remember these 6 lines.
+That is it. No pressure. No big words.<br>
+If I can learn it from zero, you can learn it with me.
 
 ---
 
-## Try it yourself
+### Beginner today, better tomorrow.
 
-Open the live page and click all 5 questions.<br>
-Then answer without looking:
-
-1. How did Rest total become 8? Which two rows joined?
-2. What is the difference between WHERE and HAVING, in your own words?
-3. If we GROUP BY thing instead of type, what will happen?
-
----
-
-## What I learned
-
-- GROUP BY makes groups, then calculation happens on each group.
-- SUM, COUNT, AVG are used with groups.
-- AS gives a clean name to the result column.
-- WHERE is row filter, HAVING is group filter.
-- Query order is fixed: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY.
-
-## What was difficult
-
-At first I did not understand GROUP BY. Why did rows disappear?<br>
-Then I understood: rows did not disappear, they joined into groups.<br>
-7 rows became 5 groups, because Rest and Work came two times each.
-
----
-
-## Next lesson
-
-**09 — Coming next**
-
----
-
-*Learn With Gauri — Beginner today, better tomorrow.*
+**codewithgauri** • Create. Explore. Repeat.
