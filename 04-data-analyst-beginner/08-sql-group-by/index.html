@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>08 — SQL GROUP BY | Learn With Gauri</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f7e8d5;color:#2b1a2e;padding:28px 18px 44px}
+.wrap{max-width:860px;margin:auto}
+.tag{display:inline-block;background:#2b1a2e;color:#ffd98a;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700}
+h1{font-family:Georgia,serif;font-size:42px;font-weight:400;margin:16px 0 10px}
+h1 em{color:#c95a35}
+.sub{color:#665252;line-height:1.7;margin-bottom:24px}
+.card{background:#fffaf2;border:1px solid #f0dfca;border-radius:22px;padding:24px;margin-bottom:18px;box-shadow:0 14px 32px rgba(90,50,30,.10)}
+.card h2{font-family:Georgia,serif;font-weight:400;font-size:26px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+th{background:#2b1a2e;color:#ffd98a;text-align:left;padding:11px 14px}
+td{padding:11px 14px;border-top:1px solid #f0dfca}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+button{background:#fffaf2;border:2px solid #e8d3b8;color:#2b1a2e;font-weight:800;font-size:15px;padding:16px;border-radius:16px;cursor:pointer;text-align:left}
+button:hover,button.active{border-color:#c95a35;background:#fff3df}
+button small{display:block;color:#8a7466;font-weight:400;margin-top:4px}
+.sql{background:#2b1a2e;color:#ffd98a;font-family:Consolas,monospace;font-size:16px;line-height:1.7;padding:18px 20px;border-radius:16px;white-space:pre-wrap;margin-bottom:16px}
+.meaning{color:#665252;line-height:1.7;margin-bottom:16px}
+.result-title{font-weight:800;color:#c95a35;margin-bottom:10px}
+.insight{background:#fff3df;border:1px solid #f0dfca;border-radius:16px;padding:18px;line-height:1.8}
+.footer{text-align:center;color:#665252;line-height:1.8;margin-top:26px}
+.footer a{color:#c95a35;font-weight:800}
+@media(max-width:640px){.btns{grid-template-columns:1fr}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="tag">LESSON 08 • DATA ANALYST BEGINNER SERIES</span>
+<h1>🗄️ SQL Part 2<br><em>GROUP BY</em></h1>
+<p class="sub">GROUP BY means: make groups, then calculate for each group. Click a question below. See the SQL, and see how 7 rows become 5 groups.</p>
+
+<div class="card">
+<h2>Our table: my_day</h2>
+<table>
+<tr><th>thing</th><th>hours</th><th>type</th></tr>
+<tr><td>Sleep</td><td>7</td><td>Rest</td></tr>
+<tr><td>Phone</td><td>5</td><td>Screen</td></tr>
+<tr><td>Study</td><td>3</td><td>Work</td></tr>
+<tr><td>Family</td><td>2</td><td>People</td></tr>
+<tr><td>Alone</td><td>1</td><td>Rest</td></tr>
+<tr><td>Other</td><td>5</td><td>Other</td></tr>
+<tr><td>Work</td><td>6</td><td>Work</td></tr>
+</table>
+<p class="meaning" style="margin-top:14px">Notice: Rest comes two times. Work comes two times. GROUP BY will join them.</p>
+</div>
+
+<div class="card">
+<h2>Ask a question 👇</h2>
+<div class="btns">
+<button onclick="run(0,this)">1. Total hours by type<small>GROUP BY + SUM</small></button>
+<button onclick="run(1,this)">2. How many in each type?<small>GROUP BY + COUNT</small></button>
+<button onclick="run(2,this)">3. Average hours by type<small>GROUP BY + AVG</small></button>
+<button onclick="run(3,this)">4. Big total first<small>ORDER BY total DESC</small></button>
+<button onclick="run(4,this)">5. Only big groups, total &gt; 5<small>HAVING</small></button>
+<button onclick="run(5,this)">6. WHERE vs HAVING<small>See the difference</small></button>
+</div>
+
+<div class="sql" id="sql">Click a question above 👆</div>
+<p class="meaning" id="meaning">The SQL query will come here, in simple words.</p>
+<p class="result-title" id="rtitle"></p>
+<div id="result"></div>
+</div>
+
+<div class="insight">
+<strong>Remember the SQL order:</strong><br>
+1. SELECT — what to show<br>
+2. FROM — from which table<br>
+3. WHERE — which rows, before grouping<br>
+4. GROUP BY — group by what<br>
+5. HAVING — which groups, after grouping<br>
+6. ORDER BY — in which order
+</div>
+
+<p class="footer">
+Beginner today, better tomorrow.<br>
+<a href="../">← Back to all Data Analyst lessons</a>
+</p>
+</div>
+
+<script>
+const qs=[
+{sql:"SELECT type, SUM(hours)\nFROM my_day\nGROUP BY type;",
+ meaning:"Make groups by type. Add hours in each group. Rest = Sleep 7 + Alone 1 = 8. Work = Study 3 + Work 6 = 9.",
+ cols:["type","total hours"],
+ rows:[["Rest",8],["Screen",5],["Work",9],["People",2],["Other",5]]},
+{sql:"SELECT type, COUNT(*)\nFROM my_day\nGROUP BY type;",
+ meaning:"COUNT(*) counts rows in each group. Rest has 2 rows, Work has 2 rows, others have 1.",
+ cols:["type","count"],
+ rows:[["Rest",2],["Screen",1],["Work",2],["People",1],["Other",1]]},
+{sql:"SELECT type, AVG(hours)\nFROM my_day\nGROUP BY type;",
+ meaning:"AVG is average of each group. Work total is biggest, but Screen and Other average is bigger. Total and average tell different stories.",
+ cols:["type","average hours"],
+ rows:[["Rest",4],["Screen",5],["Work",4.5],["People",2],["Other",5]]},
+{sql:"SELECT type, SUM(hours) AS total\nFROM my_day\nGROUP BY type\nORDER BY total DESC;",
+ meaning:"AS total gives a clean name to SUM(hours). ORDER BY total DESC means big total to small total. Ranking clear in one look.",
+ cols:["type","total"],
+ rows:[["Work",9],["Rest",8],["Screen",5],["Other",5],["People",2]]},
+{sql:"SELECT type, SUM(hours) AS total\nFROM my_day\nGROUP BY type\nHAVING SUM(hours) > 5;",
+ meaning:"HAVING filters after groups are made. Only groups with total more than 5 stay. Screen and Other total is 5, not more than 5, so they are out.",
+ cols:["type","total"],
+ rows:[["Rest",8],["Work",9]]},
+{sql:"WHERE hours > 4   → filters rows, before grouping\nHAVING SUM(hours) > 5   → filters groups, after grouping",
+ meaning:"Easy way: WHERE = filter first, then group. HAVING = group first, then filter. This is the most common beginner confusion in SQL.",
+ cols:["word","when it works","example"],
+ rows:[["WHERE","Before grouping, on each row","WHERE hours > 4"],["HAVING","After grouping, on group total","HAVING SUM(hours) > 5"]]}
+];
+function run(i,btn){
+document.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+const q=qs[i];
+document.getElementById("sql").textContent=q.sql;
+document.getElementById("meaning").textContent=q.meaning;
+document.getElementById("rtitle").textContent="Result: "+q.rows.length+" row(s)";
+let h="<table><tr>"+q.cols.map(c=>"<th>"+c+"</th>").join("")+"</tr>";
+q.rows.forEach(r=>{h+="<tr>"+r.map(c=>"<td>"+c+"</td>").join("")+"</tr>"});
+h+="</table>";
+document.getElementById("result").innerHTML=h;
+}
+</script>
+</body>
+</html>
