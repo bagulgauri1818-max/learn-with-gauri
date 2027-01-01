@@ -1,11 +1,11 @@
 # 08 — SQL Part 2: GROUP BY
 
-Data Analyst Beginner Series by Gauri
+Data Analyst Beginner Series by Gauri<br>
 Lesson 8 of my learning path
 
 **Try this lesson live:** <a href="https://bagulgauri1818-max.github.io/learn-with-gauri/04-data-analyst-beginner/08-sql-group-by/">Open Interactive GROUP BY Page</a>
 
-Click a question. See the SQL. Watch groups and totals change.
+Click a question. See the SQL. Watch groups and totals change.<br>
 No installation needed.
 
 ---
@@ -14,17 +14,19 @@ No installation needed.
 
 **GROUP BY means: make groups, then calculate for each group.**
 
-In Lesson 7 we asked:
+In Lesson 7 we asked:<br>
 Show me only Work rows.
 
-In Lesson 8 we ask:
-What is the total of Work? What is the total of Rest? What is the total of Screen?
+In Lesson 8 we ask:<br>
+What is the total of Work?<br>
+What is the total of Rest?<br>
+What is the total of Screen?
 
 Not one row. The total of the group.
 
-Think of it like this:
-In school, group students by class.
-Then count how many students are in each class.
+Think of it like this:<br>
+In school, group students by class.<br>
+Then count how many students are in each class.<br>
 In data also: group by type, then calculate the total.
 
 ---
@@ -43,8 +45,8 @@ Table name: my_day
 | Other | 5 | Other |
 | Work | 6 | Work |
 
-Notice: Rest comes two times, Sleep and Alone.
-Work comes two times, Study and Work.
+Notice: Rest comes two times, Sleep and Alone.<br>
+Work comes two times, Study and Work.<br>
 GROUP BY will join them into one group.
 
 ---
@@ -68,7 +70,7 @@ Result:
 | People | 2 |
 | Other | 5 |
 
-7 rows went in, 5 groups came out.
+7 rows went in, 5 groups came out.<br>
 Insight: Work is the biggest, 9 hours. Rest is second, 8 hours.
 
 ## Question 2: How many things in each type?
@@ -107,7 +109,7 @@ Result:
 | People | 2 |
 | Other | 5 |
 
-Work total is biggest, but Screen and Other average is bigger.
+Work total is biggest, but Screen and Other average is bigger.<br>
 Total and average tell different stories. See both.
 
 ## Question 4: Groups in order, big total first
@@ -161,8 +163,8 @@ Screen and Other total is 5, not more than 5, so they are out.
 | WHERE | Before grouping, on each row | WHERE hours > 4 |
 | HAVING | After grouping, on group total | HAVING SUM(hours) > 5 |
 
-Easy way to remember:
-WHERE = filter first, then group.
+Easy way to remember:<br>
+WHERE = filter first, then group.<br>
 HAVING = group first, then filter.
 
 ---
@@ -184,7 +186,7 @@ Wrong order, wrong query. Remember these 6 lines.
 
 ## Try it yourself
 
-Open the live page and click all 5 questions.
+Open the live page and click all 5 questions.<br>
 Then answer without looking:
 
 1. How did Rest total become 8? Which two rows joined?
@@ -203,8 +205,8 @@ Then answer without looking:
 
 ## What was difficult
 
-At first I did not understand GROUP BY. Why did rows disappear?
-Then I understood: rows did not disappear, they joined into groups.
+At first I did not understand GROUP BY. Why did rows disappear?<br>
+Then I understood: rows did not disappear, they joined into groups.<br>
 7 rows became 5 groups, because Rest and Work came two times each.
 
 ---
